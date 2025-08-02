@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LernMatrix.Vista.Patron_button"
+             xmlns:Vistas="clr-namespace:LernMatrix.Vista">
+    <Grid
+        Background="LightGray" 
+        Padding="5,10"
+        RowDefinitions="50,*,70"
+        >
+        <Grid ColumnDefinitions="*,*" Grid.Row="0">
+            <HorizontalStackLayout Grid.Column="0">
+                <Label Text="Tamaño X:" TextColor="Black" FontSize="12" HorizontalOptions="End" VerticalOptions="Center"/>
+                <Entry Placeholder="3" TextColor="Black" FontSize="12" 
+                       HorizontalOptions="StartAndExpand" VerticalOptions="Center" 
+                       x:Name="Size_x" TextChanged="text_Edit"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Grid.Column="1">
+                <Label Text="No. patrones:" TextColor="Black" FontSize="12" HorizontalOptions="End" VerticalOptions="Center"/>
+                <Entry Placeholder="4" TextColor="Black" FontSize="12" 
+                       HorizontalOptions="StartAndExpand" VerticalOptions="Center" 
+                       x:Name="Size_y" TextChanged="text_Edit"/>
+            </HorizontalStackLayout>
+        </Grid>
+        <Vistas:Patron_XY x:Name="Patron_set" Grid.Row="1"/>
+        <Button
+            Text="Pasar"  WidthRequest="100" Background="LightYellow" Margin="10,10" 
+            HorizontalOptions="Center" Grid.Row="2" Clicked="pasar_Patron"/>
+    </Grid>
+</ContentView>
